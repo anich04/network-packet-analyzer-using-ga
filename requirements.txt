@@ -1,0 +1,4 @@
+Flask==3.0.0
+Flask-Cors==4.0.0
+scapy==2.6.1
+pytest==9.0.3

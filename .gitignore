@@ -1,0 +1,14 @@
+.pytest_cache/
+.scapy/
+__pycache__/
+*.py[cod]
+
+server.out.log
+server.err.log
+server-out.log
+server-err.log
+
+npcap-*.exe
+
+.DS_Store
+Thumbs.db

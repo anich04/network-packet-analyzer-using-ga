@@ -1,0 +1,470 @@
+:root {
+  color-scheme: dark;
+  --bg: #040c12;
+  --bg-top: #0a1722;
+  --panel: rgba(8, 18, 26, 0.76);
+  --panel-strong: rgba(10, 25, 36, 0.88);
+  --panel-border: rgba(120, 203, 255, 0.14);
+  --panel-highlight: rgba(119, 255, 211, 0.14);
+  --text: #eaf6ff;
+  --muted: #9cb1bf;
+  --accent: #58d9ff;
+  --accent-strong: #4cffc6;
+  --warning: #ffcc66;
+  --danger: #ff7373;
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
+  --radius-xl: 28px;
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  font-family: "Segoe UI Variable Display", "Aptos", "Bahnschrift", "Trebuchet MS", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(76, 255, 198, 0.15), transparent 36%),
+    radial-gradient(circle at top right, rgba(88, 217, 255, 0.18), transparent 32%),
+    linear-gradient(180deg, var(--bg-top), var(--bg));
+  color: var(--text);
+}
+
+.background-grid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(112, 201, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(112, 201, 255, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(circle at center, black 40%, transparent 88%);
+  pointer-events: none;
+}
+
+.shell {
+  position: relative;
+  width: min(1400px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 28px 0 48px;
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(13, 28, 39, 0.82), rgba(7, 16, 24, 0.7));
+  border: 1px solid var(--panel-border);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(20px);
+}
+
+.hero,
+.panel,
+.message-banner {
+  animation: slide-up 0.75s ease both;
+}
+
+.hero {
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1.8fr) minmax(280px, 0.9fr);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.72rem;
+  color: var(--accent-strong);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 3vw, 3.5rem);
+  line-height: 1.05;
+  max-width: 12ch;
+}
+
+.hero-copy {
+  margin-top: 16px;
+  max-width: 60ch;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.hero-meta {
+  display: grid;
+  gap: 16px;
+}
+
+.status-card {
+  background: rgba(6, 18, 27, 0.64);
+  border: 1px solid rgba(120, 203, 255, 0.1);
+  border-radius: 18px;
+  padding: 18px 20px;
+}
+
+.status-label,
+.metric-label,
+.strategy-label {
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.status-row {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.status-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  box-shadow: 0 0 0 0 rgba(88, 217, 255, 0.25);
+}
+
+.status-dot.idle {
+  background: var(--warning);
+}
+
+.status-dot.running {
+  background: var(--accent);
+  animation: pulse 1.3s infinite;
+}
+
+.status-dot.completed {
+  background: var(--accent-strong);
+}
+
+.status-dot.failed {
+  background: var(--danger);
+}
+
+.api-input-shell {
+  display: block;
+  margin-top: 10px;
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+
+input,
+select {
+  width: 100%;
+  border: 1px solid rgba(120, 203, 255, 0.12);
+  background: rgba(6, 18, 27, 0.84);
+  color: var(--text);
+  border-radius: 14px;
+  padding: 13px 14px;
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: rgba(88, 217, 255, 0.5);
+  box-shadow: 0 0 0 3px rgba(88, 217, 255, 0.14);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+.dashboard-grid {
+  margin-top: 22px;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.panel {
+  border-radius: var(--radius-lg);
+  padding: 22px;
+}
+
+.control-panel {
+  grid-column: span 5;
+}
+
+.metrics-panel {
+  grid-column: span 7;
+}
+
+.chart-panel,
+.history-panel {
+  grid-column: span 6;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.panel-heading h2 {
+  font-size: 1.45rem;
+}
+
+.primary-button {
+  padding: 13px 18px;
+  border-radius: 14px;
+  color: #031119;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  box-shadow: 0 10px 30px rgba(76, 255, 198, 0.16);
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.primary-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 36px rgba(76, 255, 198, 0.24);
+  filter: saturate(1.05);
+}
+
+.primary-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.form-grid label {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+}
+
+.form-grid .wide {
+  grid-column: 1 / -1;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.hint-strip {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  display: grid;
+  gap: 8px;
+  background: linear-gradient(180deg, rgba(76, 255, 198, 0.08), rgba(88, 217, 255, 0.03));
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.metric-card,
+.strategy-card {
+  background: rgba(6, 18, 27, 0.72);
+  border: 1px solid rgba(120, 203, 255, 0.1);
+  border-radius: 18px;
+}
+
+.metric-card {
+  padding: 18px;
+  min-height: 112px;
+  display: grid;
+  align-content: space-between;
+}
+
+.metric-card strong {
+  font-size: clamp(1.45rem, 2vw, 2rem);
+}
+
+.strategy-card {
+  margin-top: 18px;
+  padding: 18px;
+}
+
+.strategy-card h3 {
+  font-size: 1.2rem;
+  margin-top: 6px;
+}
+
+.strategy-grid {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.strategy-grid strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 1.04rem;
+}
+
+.chart-legend,
+.history-summary {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.chart-container {
+  position: relative;
+  height: 310px;
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, rgba(88, 217, 255, 0.08), rgba(88, 217, 255, 0.01)),
+    rgba(6, 18, 27, 0.74);
+  overflow: hidden;
+}
+
+#fitnessChart {
+  width: 100%;
+  height: 100%;
+}
+
+.chart-tooltip {
+  position: absolute;
+  min-width: 140px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(3, 11, 17, 0.94);
+  border: 1px solid rgba(88, 217, 255, 0.18);
+  font-size: 0.86rem;
+  color: var(--text);
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 12px));
+  white-space: nowrap;
+}
+
+.table-shell {
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead th {
+  text-align: left;
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 12px 10px;
+  border-bottom: 1px solid rgba(120, 203, 255, 0.12);
+}
+
+tbody td {
+  padding: 14px 10px;
+  border-bottom: 1px solid rgba(120, 203, 255, 0.06);
+}
+
+tbody tr {
+  transition: background 150ms ease;
+}
+
+tbody tr:hover {
+  background: rgba(88, 217, 255, 0.04);
+}
+
+.empty-row td {
+  color: var(--muted);
+}
+
+.message-banner {
+  margin-top: 20px;
+  border-radius: 18px;
+  padding: 14px 18px;
+}
+
+.message-banner.info {
+  border-color: rgba(88, 217, 255, 0.18);
+}
+
+.message-banner.error {
+  border-color: rgba(255, 115, 115, 0.28);
+  color: #ffd7d7;
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(88, 217, 255, 0.35);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(88, 217, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(88, 217, 255, 0);
+  }
+}
+
+@media (max-width: 1120px) {
+  .hero,
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .control-panel,
+  .metrics-panel,
+  .chart-panel,
+  .history-panel {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 780px) {
+  .shell {
+    width: min(100vw - 20px, 100%);
+    padding: 20px 0 32px;
+  }
+
+  .hero,
+  .panel {
+    padding: 18px;
+  }
+
+  .panel-heading,
+  .hero {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .metric-grid,
+  .strategy-grid,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}

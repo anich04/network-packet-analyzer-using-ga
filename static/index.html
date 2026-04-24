@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GA Network Capture Optimizer</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="background-grid"></div>
+    <main class="shell">
+      <section class="hero glass">
+        <div>
+          <p class="eyebrow">Adaptive Cyber Traffic Intelligence</p>
+          <h1>Genetic Algorithm-Based Network Traffic Capture Optimization</h1>
+          <p class="hero-copy">
+            Evolve smarter capture strategies that maximize signal quality and
+            protocol diversity while reducing unnecessary bytes.
+          </p>
+        </div>
+        <div class="hero-meta">
+          <div class="status-card">
+            <span class="status-label">Optimizer Status</span>
+            <div class="status-row">
+              <span id="statusDot" class="status-dot idle"></span>
+              <span id="statusText">Idle</span>
+            </div>
+          </div>
+          <div class="status-card">
+            <span class="status-label">API Base URL</span>
+            <label class="api-input-shell">
+              <input
+                id="apiBaseInput"
+                type="text"
+                placeholder="Leave blank for same origin or paste ngrok URL"
+              />
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <section class="panel glass control-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Run Control</p>
+              <h2>Launch Optimization</h2>
+            </div>
+            <button id="startButton" class="primary-button" type="button">Start Run</button>
+          </div>
+
+          <form id="startForm" class="form-grid">
+            <label>
+              <span>Mode</span>
+              <select id="modeSelect" name="mode">
+                <option value="offline">Offline</option>
+                <option value="live">Live</option>
+              </select>
+            </label>
+
+            <label class="wide" id="pcapField">
+              <span>PCAP Path</span>
+              <input
+                id="pcapPathInput"
+                name="pcap_path"
+                type="text"
+                placeholder="Optional. Empty uses generated demo traffic."
+              />
+            </label>
+
+            <label class="wide hidden" id="interfaceField">
+              <span>Live Interface</span>
+              <input
+                id="interfaceInput"
+                name="interface"
+                type="text"
+                placeholder="Example: Ethernet or Wi-Fi"
+              />
+            </label>
+
+            <label>
+              <span>Packet Limit</span>
+              <input id="packetLimitInput" name="packet_limit" type="number" min="40" value="900" />
+            </label>
+
+            <label>
+              <span>Timeout (live only)</span>
+              <input id="timeoutInput" name="timeout" type="number" min="1" value="8" />
+            </label>
+
+            <label>
+              <span>Generations</span>
+              <input id="generationsInput" name="generations" type="number" min="2" value="18" />
+            </label>
+
+            <label>
+              <span>Population Size</span>
+              <input id="populationInput" name="population_size" type="number" min="6" value="24" />
+            </label>
+
+            <label>
+              <span>Elite Count</span>
+              <input id="eliteInput" name="elite_count" type="number" min="1" value="3" />
+            </label>
+
+            <label>
+              <span>Mutation Rate</span>
+              <input
+                id="mutationInput"
+                name="mutation_rate"
+                type="number"
+                min="0.01"
+                max="0.9"
+                step="0.01"
+                value="0.22"
+              />
+            </label>
+          </form>
+
+          <div class="hint-strip">
+            <span>Offline mode supports PCAP files or built-in demo traffic.</span>
+            <span>Use an ngrok HTTPS URL in the API field when driving this backend from a cloud frontend.</span>
+          </div>
+        </section>
+
+        <section class="panel glass metrics-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Optimization Summary</p>
+              <h2>Best Strategy Snapshot</h2>
+            </div>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card">
+              <span class="metric-label">Best Fitness</span>
+              <strong id="metricFitness">-</strong>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">Packet Count</span>
+              <strong id="metricPackets">-</strong>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">Flow Count</span>
+              <strong id="metricFlows">-</strong>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">Protocol Diversity</span>
+              <strong id="metricProtocols">-</strong>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">Port Entropy</span>
+              <strong id="metricEntropy">-</strong>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">Total Bytes</span>
+              <strong id="metricBytes">-</strong>
+            </article>
+          </div>
+
+          <div class="strategy-card">
+            <div>
+              <p class="eyebrow">Winning Chromosome</p>
+              <h3 id="strategyHeadline">No completed strategy yet</h3>
+            </div>
+            <div class="strategy-grid">
+              <div>
+                <span class="strategy-label">Protocol</span>
+                <strong id="strategyProtocol">-</strong>
+              </div>
+              <div>
+                <span class="strategy-label">Port Window</span>
+                <strong id="strategyPorts">-</strong>
+              </div>
+              <div>
+                <span class="strategy-label">Sampling Rate</span>
+                <strong id="strategySampling">-</strong>
+              </div>
+              <div>
+                <span class="strategy-label">Source</span>
+                <strong id="strategySource">-</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel glass chart-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Evolution Trail</p>
+              <h2>Fitness Over Generations</h2>
+            </div>
+            <div id="chartLegend" class="chart-legend">Waiting for data</div>
+          </div>
+
+          <div id="chartContainer" class="chart-container">
+            <svg id="fitnessChart" viewBox="0 0 760 280" preserveAspectRatio="none"></svg>
+            <div id="chartTooltip" class="chart-tooltip hidden"></div>
+          </div>
+        </section>
+
+        <section class="panel glass history-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Generation Log</p>
+              <h2>Progress Feed</h2>
+            </div>
+            <span id="historySummary" class="history-summary">No generations yet</span>
+          </div>
+          <div class="table-shell">
+            <table>
+              <thead>
+                <tr>
+                  <th>Gen</th>
+                  <th>Best Fitness</th>
+                  <th>Average Fitness</th>
+                  <th>Protocol</th>
+                  <th>Ports</th>
+                  <th>Sampling</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody">
+                <tr class="empty-row">
+                  <td colspan="6">Start an optimization run to populate the evolutionary timeline.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section id="messageBanner" class="message-banner hidden"></section>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
